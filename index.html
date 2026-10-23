@@ -9,6 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/jquery-3.7.1.min.js"></script>
+  <script defer src="js/pets.js"></script>
 </head>
 <body>
   <header class="cabecalho">
@@ -55,10 +57,34 @@
           <p>Estes são alguns dos 86 animais que estão hoje na sede e nos lares temporários. A lista muda toda semana.</p>
         </div>
 
-        <section class="grupo-pets" aria-labelledby="grupo-caes">
+        <div id="filtros-pets" hidden>
+          <div class="filtros-pets">
+            <div class="campo">
+              <label for="filtro-especie">Espécie</label>
+              <select id="filtro-especie">
+                <option value="">Todas as espécies</option>
+                <option value="cao">Cães</option>
+                <option value="gato">Gatos</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="filtro-porte">Porte</label>
+              <select id="filtro-porte">
+                <option value="">Todos os portes</option>
+                <option value="pequeno">Pequeno</option>
+                <option value="medio">Médio</option>
+                <option value="grande">Grande</option>
+              </select>
+            </div>
+            <button type="button" class="botao botao-secundario" id="limpar-filtros">Limpar filtros</button>
+          </div>
+          <p id="resultado-pets" class="resultado-pets" role="status"></p>
+        </div>
+
+        <section class="grupo-pets" data-especie="cao" aria-labelledby="grupo-caes">
           <h3 id="grupo-caes">Cães</h3>
           <ul class="grade-pets">
-            <li>
+            <li data-porte="medio">
               <article class="plaquinha">
                 <img src="img/rex.jpg" alt="Rex, cachorro caramelo de orelhas caídas, com a língua de fora" width="800" height="600" loading="lazy">
                 <h4>Rex</h4>
@@ -68,10 +94,11 @@
                   <div><dt>Porte</dt><dd>Médio</dd></div>
                 </dl>
                 <p>Chegou magro e assustado em março. Hoje corre atrás de qualquer bolinha e adora criança.</p>
-                <a href="cadastro.html">Quero adotar o Rex</a>
+                <template>Com a ajuda dos voluntários, Rex foi ganhando confiança nos passeios. No lar temporário, descobriu que buscar bolinha é seu jeito preferido de fazer amigos.</template>
+                <a href="cadastro.html?pet=rex">Quero adotar o Rex</a>
               </article>
             </li>
-            <li>
+            <li data-porte="medio">
               <article class="plaquinha">
                 <img src="img/thor.jpg" alt="Thor, cachorro branco e marrom na praia" width="800" height="533" loading="lazy">
                 <h4>Thor</h4>
@@ -81,10 +108,11 @@
                   <div><dt>Porte</dt><dd>Médio</dd></div>
                 </dl>
                 <p>Precisa gastar energia: pede passeio duas vezes por dia e aprende comando rápido.</p>
-                <a href="cadastro.html">Quero adotar o Thor</a>
+                <template>Thor começou a aprender comandos no lar temporário. Já sabe sentar antes de colocar a guia e fica esperando a hora de sair para explorar a rua.</template>
+                <a href="cadastro.html?pet=thor">Quero adotar o Thor</a>
               </article>
             </li>
-            <li>
+            <li data-porte="pequeno">
               <article class="plaquinha">
                 <img src="img/bob.jpg" alt="Bob, pug preto de blusa de lã" width="800" height="1067" loading="lazy">
                 <h4>Bob</h4>
@@ -94,56 +122,79 @@
                   <div><dt>Porte</dt><dd>Pequeno</dd></div>
                 </dl>
                 <p>Ronca, gosta de sofá e anda devagar. Combina com casa calma e sem escada.</p>
-                <a href="cadastro.html">Quero adotar o Bob</a>
+                <template>Bob se adaptou a uma rotina tranquila no lar temporário. Entre um passeio curto e outro, seu programa preferido é cochilar perto de quem estiver no sofá.</template>
+                <a href="cadastro.html?pet=bob">Quero adotar o Bob</a>
               </article>
             </li>
           </ul>
         </section>
 
-        <section class="grupo-pets" aria-labelledby="grupo-gatos">
+        <section class="grupo-pets" data-especie="gato" aria-labelledby="grupo-gatos">
           <h3 id="grupo-gatos">Gatos</h3>
           <ul class="grade-pets">
-            <li>
+            <li data-porte="pequeno">
               <article class="plaquinha plaquinha-gato">
                 <img src="img/luna.jpg" alt="Luna, gata preta e branca apoiada numa mesa" width="800" height="550" loading="lazy">
                 <h4>Luna</h4>
                 <dl>
                   <div><dt>Idade</dt><dd>2 anos</dd></div>
                   <div><dt>Sexo</dt><dd>Fêmea</dd></div>
-                  <div><dt>Castrada</dt><dd>Sim</dd></div>
+                  <div><dt>Porte</dt><dd>Pequeno</dd></div>
                 </dl>
                 <p>Fica bem sozinha durante o dia e espera você chegar para pedir colo.</p>
-                <a href="cadastro.html">Quero adotar a Luna</a>
+                <template>Quando chegou ao lar temporário, Luna escolheu um canto perto da janela para observar a rua. Aos poucos começou a esperar a voluntária na porta para pedir carinho.</template>
+                <a href="cadastro.html?pet=luna">Quero adotar a Luna</a>
               </article>
             </li>
-            <li>
+            <li data-porte="pequeno">
               <article class="plaquinha plaquinha-gato">
                 <img src="img/mia.jpg" alt="Mia, gata laranja de pelo longo" width="800" height="1120" loading="lazy">
                 <h4>Mia</h4>
                 <dl>
                   <div><dt>Idade</dt><dd>1 ano</dd></div>
                   <div><dt>Sexo</dt><dd>Fêmea</dd></div>
-                  <div><dt>Castrada</dt><dd>Sim</dd></div>
+                  <div><dt>Porte</dt><dd>Pequeno</dd></div>
                 </dl>
                 <p>Brinca com tudo que rola no chão. Já conviveu com outros gatos no lar temporário.</p>
-                <a href="cadastro.html">Quero adotar a Mia</a>
+                <template>Mia dividiu o lar temporário com outros gatos. Nas primeiras semanas, as bolinhas de papel ajudaram a quebrar o gelo e logo viraram brincadeira em grupo.</template>
+                <a href="cadastro.html?pet=mia">Quero adotar a Mia</a>
               </article>
             </li>
-            <li>
+            <li data-porte="pequeno">
               <article class="plaquinha plaquinha-gato">
                 <img src="img/nina.jpg" alt="Nina, gata rajada sentada na escada" width="800" height="1067" loading="lazy">
                 <h4>Nina</h4>
                 <dl>
                   <div><dt>Idade</dt><dd>4 anos</dd></div>
                   <div><dt>Sexo</dt><dd>Fêmea</dd></div>
-                  <div><dt>Castrada</dt><dd>Sim</dd></div>
+                  <div><dt>Porte</dt><dd>Pequeno</dd></div>
                 </dl>
                 <p>Desconfiada nos primeiros dias. Depois segue você pela casa inteira.</p>
-                <a href="cadastro.html">Quero adotar a Nina</a>
+                <template>Nina passou os primeiros dias observando tudo de longe. Depois que se acostumou com a rotina, virou companhia para as tarefas da casa e passou a seguir a voluntária de cômodo em cômodo.</template>
+                <a href="cadastro.html?pet=nina">Quero adotar a Nina</a>
               </article>
             </li>
           </ul>
         </section>
+
+        <dialog class="modal-pet" id="modal-pet" aria-labelledby="titulo-modal-pet">
+          <div class="modal-pet-topo">
+            <h2 id="titulo-modal-pet">História do pet</h2>
+            <form method="dialog">
+              <button type="submit" class="botao botao-secundario" autofocus>Fechar</button>
+            </form>
+          </div>
+          <figure class="foto-pet">
+            <img src="img/rex.jpg" alt="Rex, cachorro caramelo de orelhas caídas, com a língua de fora">
+          </figure>
+          <div class="galeria-controles" aria-label="Galeria de fotos dos pets" role="group">
+            <button type="button" class="botao botao-secundario" id="foto-anterior">Anterior</button>
+            <p id="posicao-foto" role="status"></p>
+            <button type="button" class="botao botao-secundario" id="proxima-foto">Próxima</button>
+          </div>
+          <p id="historia-pet"></p>
+          <a class="botao" id="adotar-pet" href="cadastro.html">Fazer pré-cadastro</a>
+        </dialog>
 
         <p class="pets-rodape">Quer conhecer pessoalmente? Os pets vão às <a href="feiras.html">feiras de adoção</a> todo mês.</p>
       </div>

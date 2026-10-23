@@ -231,8 +231,82 @@ p {
   margin-bottom: 3rem;
 }
 
-.grupo-pets + .grupo-pets {
+.grupo-pets:not([hidden]) + .grupo-pets:not([hidden]) {
   margin-top: 3.5rem;
+}
+
+.filtros-pets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem 1rem;
+}
+
+.resultado-pets {
+  margin: 0.6rem 0 1.6rem;
+}
+
+.historia-pet {
+  align-self: flex-start;
+  margin-bottom: 0.55rem;
+  padding: 0.35rem 0.75rem;
+  border: 2px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.historia-pet:hover {
+  background: var(--papel);
+  color: var(--tinta);
+}
+
+.modal-pet {
+  width: min(92%, 34rem);
+  max-height: 90vh;
+  margin: auto;
+  padding: clamp(1rem, 4vw, 1.75rem);
+  border: 3px solid var(--tinta);
+  border-radius: 16px;
+  color: var(--tinta);
+}
+
+.modal-pet::backdrop {
+  background: rgb(23 37 84 / 75%);
+}
+
+.modal-pet-topo,
+.galeria-controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.modal-pet-topo h2 {
+  margin: 0;
+}
+
+.foto-pet {
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--nevoa);
+}
+
+.foto-pet img {
+  width: 100%;
+  height: clamp(10rem, 38vh, 19rem);
+  object-fit: contain;
+}
+
+.modal-pet > .botao {
+  margin-top: 1rem;
 }
 
 .grupo-pets > h3 {
