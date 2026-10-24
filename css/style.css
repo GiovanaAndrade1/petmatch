@@ -638,8 +638,28 @@ p {
 
 .campo input:user-invalid,
 .campo select:user-invalid,
-.campo textarea:user-invalid {
+.campo textarea:user-invalid,
+.campo [aria-invalid="true"] {
   border-color: #b3261e;
+}
+
+.erro-campo {
+  color: #b3261e;
+  font-size: 0.95rem;
+}
+
+.formulario-nota,
+.formulario > .erro-campo:not(:empty) {
+  margin-bottom: 1rem;
+}
+
+.formulario .termos:has(+ .erro-campo:not(:empty)) {
+  margin-bottom: 0.35rem;
+}
+
+.resultado-cadastro {
+  margin-top: 0.9rem;
+  font-weight: 700;
 }
 
 .campo textarea {
