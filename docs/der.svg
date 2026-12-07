@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1070" viewBox="0 0 1240 1070" role="img" aria-labelledby="title desc">
+<title id="title">PetMatch — Diagrama de entidade-relacionamento</title>
+<desc id="desc">Espécies classificam pets. Pré-cadastros escolhem um pet opcionalmente e indicam espécies por uma tabela associativa.</desc>
+<style>text{font-family:Arial,sans-serif;fill:#172554}.title{font-size:30px;font-weight:bold}.head{font-size:22px;font-weight:bold;fill:white}.field{font-family:Consolas,monospace;font-size:17px}.label{font-size:16px;font-weight:bold}</style>
+<rect width="1240" height="1070" fill="#eef2fb"/>
+<text x="50" y="55" class="title">PetMatch · Modelo relacional</text>
+<text x="50" y="86" font-size="17">Parte 3 · Persistência de dados · PHP / MySQL</text>
+<rect x="50" y="135" width="450" height="116" rx="10" fill="white" stroke="#172554" stroke-width="2"/>
+<path d="M60 135 H490 Q500 135 500 145 V183 H50 V145 Q50 135 60 135" fill="#2547d0"/>
+<text x="68" y="166" class="head">especies</text>
+<text x="68" y="210" class="field">PK id             VARCHAR(4)</text>
+<text x="68" y="237" class="field">UK nome           VARCHAR(20)</text>
+<rect x="730" y="135" width="450" height="197" rx="10" fill="white" stroke="#172554" stroke-width="2"/>
+<path d="M740 135 H1170 Q1180 135 1180 145 V183 H730 V145 Q730 135 740 135" fill="#2547d0"/>
+<text x="748" y="166" class="head">pets</text>
+<text x="748" y="210" class="field">PK id             INT UNSIGNED</text>
+<text x="748" y="237" class="field">UK slug           VARCHAR(20)</text>
+<text x="748" y="264" class="field">   nome           VARCHAR(60)</text>
+<text x="748" y="291" class="field">FK especie_id     VARCHAR(4)</text>
+<text x="748" y="318" class="field">   porte          ENUM</text>
+<rect x="50" y="540" width="450" height="116" rx="10" fill="white" stroke="#172554" stroke-width="2"/>
+<path d="M60 540 H490 Q500 540 500 550 V588 H50 V550 Q50 540 60 540" fill="#2547d0"/>
+<text x="68" y="571" class="head">preferencias_especies</text>
+<text x="68" y="615" class="field">PK,FK pre_cadastro_id  INT UNSIGNED</text>
+<text x="68" y="642" class="field">PK,FK especie_id       VARCHAR(4)</text>
+<rect x="730" y="440" width="450" height="548" rx="10" fill="white" stroke="#172554" stroke-width="2"/>
+<path d="M740 440 H1170 Q1180 440 1180 450 V488 H730 V450 Q730 440 740 440" fill="#2547d0"/>
+<text x="748" y="471" class="head">pre_cadastros</text>
+<text x="748" y="515" class="field">PK id             INT UNSIGNED</text>
+<text x="748" y="542" class="field">UK requisicao     CHAR(32)</text>
+<text x="748" y="569" class="field">   nome           VARCHAR(120)</text>
+<text x="748" y="596" class="field">   email          VARCHAR(254)</text>
+<text x="748" y="623" class="field">   telefone       VARCHAR(11)</text>
+<text x="748" y="650" class="field">   nascimento     DATE</text>
+<text x="748" y="677" class="field">   cpf            CHAR(11) NULL</text>
+<text x="748" y="704" class="field">   cidade         VARCHAR(120)</text>
+<text x="748" y="731" class="field">   cep            CHAR(8) NULL</text>
+<text x="748" y="758" class="field">   moradia        ENUM</text>
+<text x="748" y="785" class="field">   pessoas        TINYINT NULL</text>
+<text x="748" y="812" class="field">   outros_animais ENUM</text>
+<text x="748" y="839" class="field">FK pet_id         INT NULL</text>
+<text x="748" y="866" class="field">   porte          ENUM</text>
+<text x="748" y="893" class="field">   motivo         VARCHAR(2000)</text>
+<text x="748" y="920" class="field">   status         ENUM</text>
+<text x="748" y="947" class="field">   termos_aceitos_em TIMESTAMP</text>
+<text x="748" y="974" class="field">   criado_em      TIMESTAMP</text>
+<path d="M500 205 H730" stroke="#172554" stroke-width="2" fill="none"/>
+<text x="515" y="192" class="label">1</text>
+<text x="680" y="192" class="label">0..N</text>
+<text x="558" y="230" class="label">classifica</text>
+<path d="M955 332 V440" stroke="#172554" stroke-width="2" fill="none"/>
+<text x="970" y="358" class="label">0..1</text>
+<text x="970" y="420" class="label">0..N</text>
+<path d="M275 251 V540" stroke="#172554" stroke-width="2" fill="none"/>
+<text x="292" y="282" class="label">1</text>
+<text x="292" y="515" class="label">0..N</text>
+<text x="292" y="402" class="label">espécie indicada</text>
+<path d="M500 610 H730" stroke="#172554" stroke-width="2" fill="none"/>
+<text x="514" y="595" class="label">0..N</text>
+<text x="700" y="595" class="label">1</text>
+<text x="537" y="636" class="label">preferências</text>
+<text x="50" y="780" font-size="18" font-weight="bold">Leitura das relações</text>
+<text x="50" y="815" font-size="17">Cada pet pertence a uma espécie.</text>
+<text x="50" y="845" font-size="17">Cada pré-cadastro escolhe zero ou um pet.</text>
+<text x="50" y="875" font-size="17">Cada preferência liga um cadastro a uma espécie.</text>
+<text x="50" y="925" font-size="16">PK · chave primária    FK · chave estrangeira</text>
+<text x="50" y="955" font-size="16">UK · chave única    NULL · campo opcional</text>
+<text x="50" y="985" font-size="16">1 · exatamente um    0..N · zero ou vários</text>
+<text x="50" y="1035" font-size="15">Tipos e regras completas em docs/banco.md e banco/petmatch.sql.</text>
+</svg>

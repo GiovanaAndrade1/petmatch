@@ -40,27 +40,27 @@
 
     <div class="secao sem-topo">
       <div class="container formulario-layout">
-        <form class="formulario" method="post" aria-label="Pré-cadastro de adotante">
-          <p class="formulario-nota">Formulário demonstrativo. A validação é feita no seu navegador.</p>
+        <form class="formulario" action="api/cadastro.php" method="post" aria-label="Pré-cadastro de adotante">
+          <p class="formulario-nota">Preencha seus dados para solicitar uma conversa sobre adoção.</p>
           <noscript><p class="formulario-nota">Ative o JavaScript para validar o pré-cadastro.</p></noscript>
           <fieldset>
             <legend>Sobre você</legend>
             <div class="campos">
               <div class="campo campo-inteiro">
                 <label for="nome">Nome completo <span class="obrigatorio" aria-hidden="true">*</span></label>
-                <input type="text" id="nome" name="nome" autocomplete="name" required>
+                <input type="text" id="nome" name="nome" autocomplete="name" maxlength="120" required>
               </div>
               <div class="campo">
                 <label for="email">E-mail <span class="obrigatorio" aria-hidden="true">*</span></label>
-                <input type="email" id="email" name="email" autocomplete="email" placeholder="voce@email.com" required>
+                <input type="email" id="email" name="email" autocomplete="email" placeholder="voce@email.com" maxlength="254" required>
               </div>
               <div class="campo">
                 <label for="telefone">Telefone / WhatsApp <span class="obrigatorio" aria-hidden="true">*</span></label>
-                <input type="tel" id="telefone" name="telefone" autocomplete="tel" placeholder="(31) 99999-0000" required>
+                <input type="tel" id="telefone" name="telefone" autocomplete="tel" placeholder="(31) 99999-0000" maxlength="30" required>
               </div>
               <div class="campo">
                 <label for="nascimento">Data de nascimento <span class="obrigatorio" aria-hidden="true">*</span></label>
-                <input type="date" id="nascimento" name="nascimento" autocomplete="bday" required>
+                <input type="date" id="nascimento" name="nascimento" autocomplete="bday" min="1900-01-01" required>
               </div>
               <div class="campo">
                 <label for="cpf">CPF (opcional)</label>
@@ -68,7 +68,7 @@
               </div>
               <div class="campo">
                 <label for="cidade">Cidade <span class="obrigatorio" aria-hidden="true">*</span></label>
-                <input type="text" id="cidade" name="cidade" autocomplete="address-level2" required>
+                <input type="text" id="cidade" name="cidade" autocomplete="address-level2" maxlength="120" required>
               </div>
               <div class="campo">
                 <label for="cep">CEP</label>
@@ -109,8 +109,8 @@
             <div class="campos">
               <fieldset class="campo-inteiro opcoes">
                 <legend>Espécie</legend>
-                <label><input type="checkbox" name="especie" value="cao"> Cão</label>
-                <label><input type="checkbox" name="especie" value="gato"> Gato</label>
+                <label><input type="checkbox" name="especie[]" value="cao"> Cão</label>
+                <label><input type="checkbox" name="especie[]" value="gato"> Gato</label>
               </fieldset>
               <div class="campo">
                 <label for="pet">Pet escolhido</label>
@@ -139,7 +139,7 @@
               </div>
               <div class="campo campo-inteiro">
                 <label for="motivo">Por que você quer adotar? <span class="obrigatorio" aria-hidden="true">*</span></label>
-                <textarea id="motivo" name="motivo" rows="5" placeholder="Quanto tempo o pet ficaria sozinho? Já teve outros animais?" required></textarea>
+                <textarea id="motivo" name="motivo" rows="5" maxlength="2000" placeholder="Quanto tempo o pet ficaria sozinho? Já teve outros animais?" required></textarea>
               </div>
             </div>
           </fieldset>
@@ -150,7 +150,7 @@
           </label>
 
           <div class="formulario-acoes">
-            <button type="submit" class="botao" disabled>Validar pré-cadastro</button>
+            <button type="submit" class="botao" disabled>Enviar pré-cadastro</button>
             <button type="reset" class="botao botao-secundario">Apagar respostas</button>
           </div>
           <p id="resultado-cadastro" class="resultado-cadastro" role="status"></p>

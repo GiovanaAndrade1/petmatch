@@ -5,6 +5,15 @@ const resultado = document.querySelector("#resultado-cadastro");
 const nascimento = formulario.elements.nascimento;
 const pet = formulario.elements.pet;
 const petEscolhido = new URLSearchParams(location.search).get("pet");
+const botaoEnviar = formulario.querySelector('button[type="submit"]');
+const botaoLimpar = formulario.querySelector('button[type="reset"]');
+let enviando = false;
+let requisicao = novaRequisicao();
+
+function novaRequisicao() {
+  return [...crypto.getRandomValues(new Uint8Array(16))]
+    .map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
 
 if (petEscolhido && [...pet.options].some((opcao) => opcao.value === petEscolhido)) {
   pet.value = petEscolhido;
@@ -47,6 +56,10 @@ function mensagemDeErro(campo) {
   }
 
   switch (campo.name) {
+    case "telefone":
+      return /^[\d\s()+.-]+$/.test(valor) && /^\d{10,11}$/.test(valor.replace(/\D/g, ""))
+        ? ""
+        : "Informe um telefone com DDD e 10 ou 11 dígitos.";
     case "cpf":
       return !valor || cpfValido(valor) ? "" : "Informe um CPF válido.";
     case "email":
@@ -97,8 +110,9 @@ formulario.addEventListener("input", (evento) => {
   if (mensagens.has(evento.target)) validarCampo(evento.target);
 });
 
-formulario.addEventListener("submit", (evento) => {
+formulario.addEventListener("submit", async (evento) => {
   evento.preventDefault();
+  if (enviando) return;
   atualizarLimiteNascimento();
   const invalidos = campos.filter((campo) => !validarCampo(campo));
   if (invalidos.length) {
@@ -106,10 +120,48 @@ formulario.addEventListener("submit", (evento) => {
     invalidos[0].focus();
     return;
   }
-  resultado.textContent = "Pré-cadastro validado. A simulação terminou sem enviar seus dados.";
+  const dados = new FormData(formulario);
+  dados.set("requisicao", requisicao);
+  enviando = true;
+  botaoEnviar.disabled = true;
+  botaoLimpar.disabled = true;
+  formulario.setAttribute("aria-busy", "true");
+  resultado.textContent = "Enviando seu pré-cadastro…";
+  try {
+    const sessao = await fetch(formulario.action, { credentials: "same-origin" });
+    const token = await sessao.json();
+    if (!sessao.ok || !token.csrf) throw new Error("Sessão indisponível");
+    dados.set("csrf", token.csrf);
+    const resposta = await fetch(formulario.action, {
+      method: "POST", body: dados, credentials: "same-origin"
+    });
+    const conteudo = await resposta.json();
+    if (!resposta.ok) {
+      for (const [nome, erro] of Object.entries(conteudo.erros || {})) {
+        const campo = campos.find((item) => item.name === nome);
+        if (campo) {
+          mensagens.get(campo).textContent = erro;
+          campo.setAttribute("aria-invalid", "true");
+        }
+      }
+      formulario.querySelector('[aria-invalid="true"]')?.focus();
+      resultado.textContent = conteudo.mensagem || "Não foi possível salvar. Tente novamente.";
+      return;
+    }
+    formulario.reset();
+    resultado.textContent = conteudo.mensagem + " Protocolo " + conteudo.protocolo + ".";
+  } catch {
+    resultado.textContent = "Não foi possível confirmar o envio. Verifique sua conexão e tente novamente. Suas respostas continuam no formulário.";
+  } finally {
+    enviando = false;
+    botaoEnviar.disabled = false;
+    botaoLimpar.disabled = false;
+    formulario.removeAttribute("aria-busy");
+  }
 });
 
 formulario.addEventListener("reset", () => {
+  requisicao = novaRequisicao();
   for (const [campo, mensagem] of mensagens) {
     campo.removeAttribute("aria-invalid");
     mensagem.textContent = "";
@@ -117,4 +169,4 @@ formulario.addEventListener("reset", () => {
   resultado.textContent = "";
 });
 
-formulario.querySelector('button[type="submit"]').disabled = false;
+botaoEnviar.disabled = false;
